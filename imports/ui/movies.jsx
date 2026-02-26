@@ -1,6 +1,14 @@
 import React from "react";
+import {methodCall} from "./methods";
 
 export const Movies = ({movies, search}) => {
+    const insertFavorite = (item) => {
+        methodCall('addFavorite', item).then(
+            res => console.log("sucess " + res)
+        ).catch(error => {console.log("erro ao favoritar filme" + error);});
+
+    }
+
     return (
         <div>
 
@@ -15,6 +23,9 @@ export const Movies = ({movies, search}) => {
                         </div>
                         <div className="descriptionMovie">
                             <p>{movie.overview}</p>
+                        </div>
+                        <div className="favoriteButton">
+                            <button key={movie} onClick={() => insertFavorite(movie)}>i</button>
                         </div>
                     </div>
                 ))
