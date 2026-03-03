@@ -1,7 +1,9 @@
 import React from "react";
 import {methodCall} from "./methods";
+import {useLocation} from "react-router-dom";
 
-export const Movies = ({movies, search}) => {
+export const Movies = ({movies, search, onRemove}) => {
+
     const insertFavorite = (item) => {
         methodCall('addFavorite', item).then(
             res => console.log("sucess " + res)
@@ -9,6 +11,7 @@ export const Movies = ({movies, search}) => {
 
     }
 
+    const location = useLocation();
     return (
         <div>
 
@@ -25,7 +28,11 @@ export const Movies = ({movies, search}) => {
                             <p>{movie.overview}</p>
                         </div>
                         <div className="favoriteButton">
-                            <button key={movie} onClick={() => insertFavorite(movie)}>i</button>
+                            {location.pathname === "/" ? (
+                                <button key={movie} onClick={() => insertFavorite(movie)}>adicionar favorito</button>
+                            ): (
+                                <button key={movie} onClick={() => onRemove(movie)}>remover favorito</button>
+                            )}
                         </div>
                     </div>
                 ))

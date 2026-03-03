@@ -1,45 +1,38 @@
-import React, {useEffect, useState} from 'react';
-import {methodCall} from "./methods";
-import {Movies} from "./movies";
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import React, {useState} from 'react';
+import {Home} from "../../client/home/home";
+import {FavoriteMovies} from "../../client/favorites_movies/favoriteMovies";
 
 export const App = () => {
-
     const [search, setSearch] = useState('');
-    const [movies, setMovies] = useState([]);
 
     const initSearch = (e) => {
         const value = e.target.value;
         setSearch(value);
     }
-
-    useEffect(() => {
-        methodCall('getMovies').then(response => {
-            setMovies(response.results);
-           }).catch(error => {console.log(error)});
-    }, [])
-
-    useEffect(() => {
-        console.log("Estado atualizado: ", movies);
-    }, [movies]);
-
     return (
-        <div className="app-default">
+        <BrowserRouter>
+            <header>
+                <div className="logo">
+                    <h1>Aplication meteor movie</h1>
+                </div>
 
-            <div className="header">
-                <header>
-                    <div className="logo">
-                        <h1>Aplication meteor movie</h1>
-                    </div>
+                <div className="input">
+                    <input onChange={initSearch} placeholder="search"/>
+                </div>
+                <div className="links">
+                    <Link to="/">Home </Link>
+                    <Link to="/favorites">Favorites</Link>
+                </div>
 
-                    <div className="input">
-                        <input onChange={initSearch} placeholder="search"/>
-                    </div>
-                </header>
-                <main>
-                    <Movies movies={movies} search={search} />
-                </main>
-            </div>
+            </header>
 
-        </div>
+            <Routes>
+                <Route path="/" element={<Home search={search} />} />
+                <Route path="/favorites" element={<FavoriteMovies search={search} />} />
+            </Routes>
+        </BrowserRouter>
     )
+
+
 }
